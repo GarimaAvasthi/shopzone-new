@@ -1,29 +1,45 @@
+import React, { useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useCart } from "../context/Cartcontext";
+import { useDispatch, useSelector } from "react-redux";
+import { addToCart } from "../store/cartSlice";
+import { toggleWishlist, selectIsInWishlist } from "../store/wishlistSlice";
 import { useToast } from "../context/ToastContext";
 import { useAuth } from "../context/Authcontext";
 
-export default function ProductCard({ product }) {
-  const { addToCart } = useCart();
+const ProductCard = React.memo(function ProductCard({ product }) {
+  const dispatch = useDispatch();
   const { showToast } = useToast();
   const { user } = useAuth();
   const navigate = useNavigate();
+  const isWishlisted = useSelector(state => selectIsInWishlist(state, product.id));
 
-  const handleAddToCart = (e) => {
+  const handleAddToCart = useCallback((e) => {
     e.preventDefault();
     e.stopPropagation();
     
     if (!user) {
       showToast("Please login to add items to cart 🔒");
-      setTimeout(() => {
-        navigate("/login");
-      }, 1500);
+      setTimeout(() => navigate("/login"), 1500);
       return;
     }
     
-    addToCart(product);
+    dispatch(addToCart(product));
     showToast("Added to cart ✅");
-  };
+  }, [user, product, dispatch, showToast, navigate]);
+
+  const handleToggleWishlist = useCallback((e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    
+    if (!user) {
+      showToast("Please login to use wishlist 🔒");
+      setTimeout(() => navigate("/login"), 1500);
+      return;
+    }
+    
+    dispatch(toggleWishlist(product));
+    showToast(isWishlisted ? "Removed from wishlist 💔" : "Added to wishlist ❤️");
+  }, [user, product, dispatch, isWishlisted, showToast, navigate]);
 
   return (
     <div className="product-card">
@@ -39,6 +55,13 @@ export default function ProductCard({ product }) {
               -{Math.round(product.discountPercentage)}%
             </span>
           )}
+          <button 
+            className={`wishlist-btn ${isWishlisted ? 'active' : ''}`}
+            onClick={handleToggleWishlist}
+            title={isWishlisted ? "Remove from Wishlist" : "Add to Wishlist"}
+          >
+            {isWishlisted ? "❤️" : "🤍"}
+          </button>
           <div className="product-card-overlay">
             <button
               className="product-card-add-btn"
@@ -83,4 +106,6 @@ export default function ProductCard({ product }) {
       </div>
     </div>
   );
-}
+});
+
+export default ProductCard;

@@ -1,6 +1,7 @@
 import {useParams, useNavigate} from "react-router-dom";
-import {useEffect,useState} from "react";
-import {useCart} from "../context/Cartcontext";
+import {useEffect,useState, useCallback} from "react";
+import { useDispatch } from "react-redux";
+import { addToCart } from "../store/cartSlice";
 import {useToast} from "../context/ToastContext";
 import {useAuth} from "../context/Authcontext";
 
@@ -10,7 +11,7 @@ const {id}=useParams();
 const navigate = useNavigate();
 const [p,setP]=useState(null);
 const [loading, setLoading] = useState(true);
-const {addToCart}=useCart();
+const dispatch = useDispatch();
 const {showToast}=useToast();
 const {user} = useAuth();
 
@@ -27,7 +28,7 @@ fetch(`https://dummyjson.com/products/${id}`)
 });
 },[id]);
 
-const handleAddToCart = () => {
+const handleAddToCart = useCallback(() => {
   if (!user) {
     showToast("Please login to add items to cart 🔒");
     setTimeout(() => {
@@ -35,9 +36,9 @@ const handleAddToCart = () => {
     }, 1500);
     return;
   }
-  addToCart(p);
+  dispatch(addToCart(p));
   showToast("Added to cart ✅");
-};
+}, [user, p, dispatch, showToast, navigate]);
 
 if(loading) {
   return (

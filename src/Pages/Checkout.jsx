@@ -1,15 +1,17 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useCart } from "../context/Cartcontext";
+import { useSelector, useDispatch } from "react-redux";
+import { selectCartItems, selectCartTotal, clearCart } from "../store/cartSlice";
 
 export default function Checkout(){
 
-const { cart, clearCart, total } = useCart();
+const cart = useSelector(selectCartItems);
+const total = useSelector(selectCartTotal);
+const dispatch = useDispatch();
 const navigate = useNavigate();
 const [orderPlaced, setOrderPlaced] = useState(false);
 
 useEffect(() => {
-  // If cart is empty, redirect to shop
   if (cart.length === 0 && !orderPlaced) {
     navigate("/shop");
     return;
@@ -17,11 +19,9 @@ useEffect(() => {
 }, [cart.length, navigate, orderPlaced]);
 
 const handlePlaceOrder = () => {
-  // Place order - clear cart and show success
-  clearCart();
+  dispatch(clearCart());
   setOrderPlaced(true);
   
-  // Redirect to home after 3 seconds
   setTimeout(() => {
     navigate("/");
   }, 3000);

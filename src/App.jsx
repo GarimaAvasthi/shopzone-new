@@ -1,4 +1,6 @@
 import {BrowserRouter,Routes,Route,Navigate,useLocation} from "react-router-dom";
+import { useSelector } from "react-redux";
+import { selectTheme } from "./store/themeSlice";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -8,10 +10,10 @@ import ProductDetail from "./Pages/ProductDetail";
 import Cart from "./Pages/Cart";
 import Login from "./Pages/Login";
 import Checkout from "./Pages/Checkout";
-import Contact from "./Pages/Contact";   // ⭐ ADDED
+import Contact from "./Pages/Contact";
+import Wishlist from "./Pages/Wishlist";
 
 import {ToastProvider} from "./context/ToastContext";
-import {CartProvider} from "./context/Cartcontext";
 import {AuthProvider,useAuth} from "./context/Authcontext";
 
 function Protected({children}){
@@ -21,16 +23,16 @@ return user ? children : <Navigate to="/login" state={{ from: location }} replac
 }
 
 export default function App(){
+const theme = useSelector(selectTheme);
 
 return(
 
 <ToastProvider>
 <AuthProvider>
-<CartProvider>
 
 <BrowserRouter>
 
-<div style={{
+<div className={`app-wrapper theme-${theme}`} style={{
 display:"flex",
 flexDirection:"column",
 minHeight:"100vh"
@@ -46,8 +48,9 @@ minHeight:"100vh"
 <Route path="/shop" element={<Shop/>}/>
 <Route path="/product/:id" element={<ProductDetail/>}/>
 <Route path="/cart" element={<Cart/>}/>
+<Route path="/wishlist" element={<Wishlist/>}/>
 <Route path="/login" element={<Login/>}/>
-<Route path="/contact" element={<Contact/>}/>   {/* ⭐ ADDED */}
+<Route path="/contact" element={<Contact/>}/>
 
 <Route path="/checkout" element={
 <Protected>
@@ -65,7 +68,6 @@ minHeight:"100vh"
 
 </BrowserRouter>
 
-</CartProvider>
 </AuthProvider>
 </ToastProvider>
 

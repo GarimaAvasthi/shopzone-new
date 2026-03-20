@@ -1,27 +1,16 @@
-AI Prompts Used – Code Related
+﻿AI Prompts Used - Code Related
 
 This document lists the AI prompts used during development, specifically related to
-**code structure, layout implementation, responsiveness, and API Integrations**.
+code structure, state management, filtering, theming, and performance.
 The purpose of this file is transparency, as required in the assignment instructions.
 
-Prompts-
+Prompts:
 
-1. Evaluate my use of React Context API for cart and authentication
-
-2. Tell how to redirect flow after login and dynamic routing logic
-
-3. Audit regarding my API fetching logic in React and loading state handling
-
-4. Add comments in my file
-
-5. Generate a Readme file for my project
-
-
-
-
-
-
-
+1. Evaluate my Redux Toolkit setup and store structure for ShopZone
+2. Move cart and wishlist logic from Context API to Redux slices and verify add/remove flows
+3. How to Add a sidebar filter UI (search, category, price, gender) with global Redux filter state
+4. Suggest how to Optimize  and reduce unnecessary re-renders
+5. Update README to reflect Redux, filters, and theme features
 
 All AI assistance was used for:
 - Code review and improvement

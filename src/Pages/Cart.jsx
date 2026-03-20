@@ -1,10 +1,13 @@
-import {useCart} from "../context/Cartcontext";
+import { useSelector, useDispatch } from "react-redux";
+import { selectCartItems, selectCartTotal, removeFromCart, updateQty } from "../store/cartSlice";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/Authcontext";
 
 export default function Cart(){
 
-const {cart,removeFromCart,updateQty,total}=useCart();
+const cart = useSelector(selectCartItems);
+const total = useSelector(selectCartTotal);
+const dispatch = useDispatch();
 const navigate = useNavigate();
 const {user} = useAuth();
 
@@ -54,13 +57,13 @@ return(
                       type="number"
                       value={item.qty}
                       min="1"
-                      onChange={e=>updateQty(item.id,Number(e.target.value))}
+                      onChange={e=>dispatch(updateQty({id:item.id, qty:Number(e.target.value)}))}
                       className="quantity-input"
                     />
                   </div>
                   
                   <button 
-                    onClick={()=>removeFromCart(item.id)}
+                    onClick={()=>dispatch(removeFromCart(item.id))}
                     className="btn-remove"
                   >
                     Remove

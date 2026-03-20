@@ -8,44 +8,28 @@ const navigate = useNavigate();
 const location = useLocation();
 
 const handleLogin = () => {
-
-login();
-
-const from = location.state?.from?.pathname || "/cart";
-navigate(from,{replace:true});
-
+  login();
+  const from = location.state?.from?.pathname || "/cart";
+  navigate(from, {replace: true});
 };
 
 return(
+<div className="login-page">
+  <div className="login-card">
 
-<div style={{
-display:"flex",
-justifyContent:"center",
-alignItems:"center",
-height:"80vh",
-flexDirection:"column",
-gap:"25px"
-}}>
+    {/* decorative icon */}
+    <div className="login-icon">🔐</div>
 
-<h1>Login</h1>
+    <h1 className="login-title">Welcome Back</h1>
+    <p className="login-subtitle">Sign in to access your cart, orders and more.</p>
 
-<button
-onClick={handleLogin}
-style={{
-padding:"14px 32px",
-fontSize:"16px",
-borderRadius:"8px",
-border:"none",
-cursor:"pointer",
-background:"#222",
-color:"white"
-}}
->
-Login as Guest
-</button>
+    <button onClick={handleLogin} className="login-btn">
+      Login as Guest
+    </button>
 
+    <p className="login-hint">No account needed — explore freely!</p>
+
+  </div>
 </div>
-
 );
-
 }
